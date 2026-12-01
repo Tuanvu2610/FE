@@ -93,6 +93,7 @@ const routeMap: Record<string, string> = {
     "Ô tô": "/oto",
     "Sức khỏe đời sống": "/suc-khoe-doi-song",
     "Công nghệ thông tin": "/cong-nghe-thong-tin",
+    "Thể thao": "/the-thao",
 };
 
 const NavMenuComponent = () => {
