@@ -26,7 +26,7 @@ import PhiThuongKyQuacPage from "./pages/PhiThuongKyQuacPage";
 import HealtyPage from "./pages/HealtyPage.tsx";
 import SearchPage from "./pages/SearchPage.tsx";
 import CongNgheThongTinPage from "./pages/CongNgheThongTinPage";
-
+import TheThaoPage from "./pages/TheThaoPage";
 
 function App() {
     return (
@@ -58,6 +58,7 @@ function App() {
                 <Route path="/suc-khoe-doi-song" element={<HealtyPage />}/>
                 <Route path="/tim-kiem" element={<SearchPage />} />
                 <Route path="/cong-nghe-thong-tin" element={<CongNgheThongTinPage />} />
+                <Route path="/the-thao" element={<TheThaoPage />} />
             </Routes>
 
             <BackToTop />

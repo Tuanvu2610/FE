@@ -1,6 +1,7 @@
 import "../styles/Header.css"
 import {useState} from "react";
 import {useNavigate} from "react-router-dom";
+
 const SearchComponent = () => {
     const [search, setSearch] = useState("")
     const navigate = useNavigate();
