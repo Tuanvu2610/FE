@@ -35,8 +35,11 @@
 }
 
 .cover-login {
+    width: 120px;
     display: flex;
     align-items: center;
+    gap: 5px;
+    position: relative;
 }
 
 .btn-login {
@@ -61,4 +64,73 @@
     position: absolute;
     top: 30%;
     right: 15px;
+}
+.avt-login {
+    padding: 15px;
+    border-radius: 30px;
+    background: #ccc;
+}
+.user-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 210px;
+    background-color: white;
+    box-shadow: 0 3px 10px #00000033;
+    z-index: 1000;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.user-name {
+    text-align: center;
+    font-weight: bold;
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.info-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 210px;
+    background-color: #fff;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    color: #333;
+    font-size: 14px;
+    position: relative;
+}
+
+.info-item i {
+    color: #78b43d;
+    font-size: 17px;
+    width: 18px;
+    text-align: center;
+}
+
+.info-item span {
+    white-space: nowrap;
+}
+
+.info-item:hover {
+    background-color: #f5f5f5;
+    color: #78b43d;
+}
+
+.notification {
+    margin-left: auto;
+    background-color: red;
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 2px 7px;
+    border-radius: 5px;
 }
