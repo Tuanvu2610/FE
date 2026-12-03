@@ -5,9 +5,10 @@ import MarketNews from "./home/MarketNews";
 import AdBanner from "./AdBanner";
 import {useArticles} from "../hooks/useArticles";
 import "../styles/Home24h.css";
+import { Link } from "react-router-dom";
 
 const Home = () => {
-    // Lấy dữ liệu từ các chuyên mục của backend
+
     const {items: hotNews, loading, error} = useArticles("trongngay");
     const {items: footballNews} = useArticles("bongda");
     const {items: businessNews} = useArticles("kinhdoanh");
@@ -19,7 +20,6 @@ const Home = () => {
     if (error) return <div className="home-status error">{error}</div>;
     if (!hotNews || hotNews.length === 0) return <div className="home-status">Không có bài viết nào.</div>;
 
-    // Tạo danh sách tin cột giữa kết hợp nhiều chuyên mục giống báo 24h
     const middleFeed = [
         {category: "Kinh doanh", article: businessNews?.[0] || hotNews[4]},
         {category: "Tin tức trong ngày", article: hotNews[5]},
@@ -31,9 +31,7 @@ const Home = () => {
 
     return (
         <div className="page-24h-wrapper">
-            {/* TẦNG 1: KHỐI TIN NỔI BẬT 3 CỘT */}
             <section className="hero-3-cols">
-                {/* Cột 1: Bài lớn + 3 bài nhỏ */}
                 <div className="hero-col-left">
                     <FeaturedArticle article={hotNews[0]}/>
                     <div className="hero-sub-row">
@@ -41,25 +39,26 @@ const Home = () => {
                     </div>
                 </div>
 
-                {/* Cột 2: Danh sách tin theo chuyên mục ở giữa */}
                 <div className="hero-col-middle">
                     {middleFeed.map((item, idx) => (
                         <div className="middle-news-item" key={item.article.link || idx}>
                             <span className="cat-tag">{item.category}</span>
-                            <a href={item.article.link} className="middle-news-title">
+                            <Link
+                                to={`/chi-tiet-bai-bao?source=trongngay&link=${encodeURIComponent(
+                                    item.article.link
+                                )}`}
+                                className="middle-news-title"
+                            >
                                 {item.article.title}
-                            </a>
+                            </Link>
                         </div>
                     ))}
                 </div>
-
-                {/* Cột 3: Banner quảng cáo */}
                 <aside className="hero-col-right">
                     <AdBanner/>
                 </aside>
             </section>
 
-            {/* TẦNG 2: THÂN TRANG 2 CỘT (CHUYÊN MỤC BÊN TRÁI + TIN ĐỌC NHIỀU BÊN PHẢI) */}
             <section className="body-2-cols">
                 <div className="body-left-categories">
                     {/* Box chuyên mục Bóng đá */}
@@ -81,7 +80,6 @@ const Home = () => {
                         </div>
                     )}
 
-                    {/* Box chuyên mục Kinh doanh */}
                     {businessNews && businessNews.length > 0 && (
                         <div className="category-box-24h">
                             <div className="box-header-24h">
@@ -101,7 +99,6 @@ const Home = () => {
                     )}
                 </div>
 
-                {/* Cột phải: Tin thị trường & Tin mới cập nhật */}
                 <aside className="body-right-sidebar">
                     <div className="sidebar-box-24h">
                         <h3 className="sidebar-title-green">TIN TỨC TRONG NGÀY</h3>
@@ -113,7 +110,6 @@ const Home = () => {
             </section>
             <section className="cover-news-3">
                 <div className="body-left-3">
-                    {/* Box chuyên mục sức khỏe */}
                     {healthy && healthy.length > 0 && (
                         <div className="category-box-24h">
                             <div className="box-header-24h">
@@ -133,7 +129,6 @@ const Home = () => {
                     )}
                 </div>
                 <div className="body-right-3">
-                    {/* Box chuyên mục THỊ TRƯỜNG TIÊU DÙNG*/}
                     {thitruongtieudung && thitruongtieudung.length > 0 && (
                         <div className="category-box-24h">
                             <div className="box-header-24h">
