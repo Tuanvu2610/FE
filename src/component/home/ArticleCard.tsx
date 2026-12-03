@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import VideoIcon from "./VideoIcon";
 import "../../styles/ArticleCard.css";
 
@@ -8,39 +9,49 @@ export interface Article {
     pubDate: string;
     content: string;
     hasVideo?: boolean;
+    source?: string;
 }
+
 const getImageUrl = (content: string) => {
     const doc = new DOMParser().parseFromString(content, "text/html");
     return doc.querySelector("img")?.src || "";
 };
+
 interface ArticleCardProps {
     article: Article;
 }
 
-function ArticleCard({article}: ArticleCardProps) {
+function ArticleCard({ article }: ArticleCardProps) {
+    const detailUrl = `/chi-tiet-bai-bao?source=${encodeURIComponent(
+        article.source || "trangchu"
+    )}&link=${encodeURIComponent(article.link)}`;
+
     return (
-        <article className="card">
-            <div className="imageBox">
-                <img
-                    src={getImageUrl(article.content)}
-                    alt={article.title}
-                    className="image"
-                />
-                {article.hasVideo && (
-                    <div className="videoIcon">
-                        <VideoIcon/>
-                    </div>
-                )}
-            </div>
+        <Link to={detailUrl} className="article-card-link">
+            <article className="card">
+                <div className="imageBox">
+                    <img
+                        src={getImageUrl(article.content)}
+                        alt={article.title}
+                        className="image"
+                    />
 
-            <h3 className="title">
-                {article.title}
-            </h3>
+                    {article.hasVideo && (
+                        <div className="videoIcon">
+                            <VideoIcon />
+                        </div>
+                    )}
+                </div>
 
-            <p className="summary">
-                {article.description}
-            </p>
-        </article>
+                <h3 className="title">
+                    {article.title}
+                </h3>
+
+                <p className="summary">
+                    {article.description}
+                </p>
+            </article>
+        </Link>
     );
 }
 
