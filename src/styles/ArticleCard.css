@@ -46,3 +46,13 @@
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
+.article-card-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.article-card-link:hover .title {
+    color: #518f02;
+}

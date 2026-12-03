@@ -25,6 +25,7 @@ export function useArticles(source: string) {
                 setItems(
                     data.data.map((a: Article) => ({
                         ...a,
+                        source,
                         title: decode(a.title),
                         description: decode(a.description),
                     }))
