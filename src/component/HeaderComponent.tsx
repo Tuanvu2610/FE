@@ -1,8 +1,29 @@
 import '../styles/Header.css';
 import {Link} from "react-router-dom";
 import {SearchComponent, NavMenuComponent} from "./index.ts";
+import {useState} from "react";
+import LoginModal from "./LoginModal.tsx";
 
 const HeaderComponent = () => {
+    const [showLogin, setShowLogin] = useState(false);
+    const [isLoggedIn, setIsLoggedIn] = useState(false);
+    const [showUserMenu, setShowUserMenu] = useState(true);
+    const handleLogin = () => {
+        setShowLogin(true);
+    };
+    const handleCloseLogin = () => {
+        setShowLogin(false);
+    };
+    const handleIsLogin = () => {
+        setIsLoggedIn(true);
+    };
+    const handleUserMenu = () => {
+        setShowUserMenu(!showUserMenu);
+    };
+    const handleLogout = () => {
+        setIsLoggedIn(false);
+        setShowUserMenu(false);
+    };
     return (
         <>
             <div className="cover-header">
@@ -31,10 +52,45 @@ const HeaderComponent = () => {
                         <p className="text-title">Lịch</p>
                     </Link>
                     <SearchComponent/>
-                    <div className="cover-login">
-                        <i className="fa-solid fa-user"></i>
-                        <button className="btn-login"> Đăng nhập</button>
-                    </div>
+                    {isLoggedIn ? (
+                        <div className="cover-login"  onClick={handleUserMenu}>
+                            <i className="fa-solid fa-user avt-login"></i>
+                            <i className="fa-solid fa-sort-down"></i>
+                            {showUserMenu && (
+                                <div className="user-dropdown">
+                                    <p className="user-name">USER 1</p>
+                                    <ul className="info-list">
+                                        <li className="info-item">
+                                            <i className="fa-solid fa-user"></i>
+                                            <span>Thông tin tài khoản</span>
+                                        </li>
+                                        <li className="info-item">
+                                            <i className="fa-solid fa-bookmark"></i>
+                                            <span>Tin bài đã lưu</span>
+                                            <span className="notification">1</span>
+                                        </li>
+                                        <li className="info-item">
+                                            <i className="fa-solid fa-list"></i>
+                                            <span>Tin bài đã xem</span>
+                                            <span className="notification">7</span>
+                                        </li>
+                                        <li className="info-item" onClick={handleLogout}>
+                                            <i className="fa-solid fa-right-from-bracket"></i>
+                                            <span>Thoát tài khoản</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            )}
+                        </div>
+                    ) : (
+                        <div className="cover-login">
+                            <i className="fa-solid fa-user"></i>
+                            <button className="btn-login" onClick={handleLogin}> Đăng nhập</button>
+                        </div>
+                    )}
+                    {showLogin && (
+                        <LoginModal onClose={handleCloseLogin} onLogin={handleIsLogin}/>
+                    )}
                 </div>
             </div>
             <NavMenuComponent/>
