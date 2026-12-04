@@ -20,3 +20,20 @@ export async function getNews(category) {
         content: item["content:encoded"] || item.content
     }));
 }
+
+export async function getAllNews() {
+    const categories = Object.keys(rssSources);
+    const all = [];
+
+    for (const category of categories) {
+        try {
+            const news = await getNews(category);
+            all.push(...news);
+        } catch (error) {
+            console.log(error);
+        }
+    }
+    return Array.from(
+        new Map(all.map(item => [item.link, item])).values()
+    );
+}

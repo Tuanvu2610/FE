@@ -1,7 +1,7 @@
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
-import { getNews } from "../services/rssService.js";
+import {getAllNews, getNews} from "../services/rssService.js";
 
 dotenv.config();
 const app = express();
@@ -24,7 +24,24 @@ app.get("/", (req, res) => {
         message: "RSS Server is running!"
     });
 });
+app.get("/api/all", async (req, res) => {
+    try {
+        const news = await getAllNews();
 
+        res.json({
+            success: true,
+            total: news.length,
+            data: news
+        });
+
+    } catch (error) {
+        console.error("RSS ERROR:", error);
+        res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
+});
 app.get("/api/:category", async (req, res) => {
     try {
         const { category } = req.params;
@@ -44,7 +61,6 @@ app.get("/api/:category", async (req, res) => {
         });
     }
 });
-
 app.listen(PORT, "0.0.0.0", () => {
     console.log(`RSS Server running at http://localhost:${PORT}`);
 });

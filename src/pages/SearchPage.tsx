@@ -4,10 +4,16 @@ import NewsUpdate from "../component/home/NewsUpdate.tsx";
 import "../styles/SearchPage.css"
 
 const SearchPage = () => {
-    const {items: listNews, loading, error} = useArticles("oto");
+    const {items: listNews, loading, error} = useArticles("all");
     const [searchParams] = useSearchParams();
     const keyword = searchParams.get("q") || "";
-
+    const ketQua = [];
+    for (const item of listNews) {
+        const title = (item.title || "").toLowerCase();
+        if (title.includes(keyword)) {
+            ketQua.push(item);
+        }
+    }
     return (
         <div className="search-page">
             <h2>Kết quả tìm kiếm: {keyword}</h2>
@@ -18,7 +24,7 @@ const SearchPage = () => {
 
             {!loading && !error && listNews.length > 0 && (
                 <div className="search-list">
-                    {listNews.map((item, index) => (
+                    {ketQua.map((item, index) => (
                         <NewsUpdate key={index} article={item}/>
                     ))}
                 </div>

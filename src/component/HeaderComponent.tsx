@@ -7,7 +7,7 @@ import LoginModal from "./LoginModal.tsx";
 const HeaderComponent = () => {
     const [showLogin, setShowLogin] = useState(false);
     const [isLoggedIn, setIsLoggedIn] = useState(false);
-    const [showUserMenu, setShowUserMenu] = useState(true);
+    const [showUserMenu, setShowUserMenu] = useState(false);
     const handleLogin = () => {
         setShowLogin(true);
     };
