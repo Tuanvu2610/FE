@@ -45,6 +45,9 @@ const listMenuItem: MenuItem[] = [
     { id: 20, name: "Làm đẹp", idParent: 17 },
     { id: 21, name: "Cười 24h", idParent: 17 },
 
+    // 24H THÍCH BÓNG ĐÁ - THỂ THAO
+    { id: 35, name: "24H THÍCH BÓNG ĐÁ - THỂ THAO", idParent: null },
+
     // THỜI TRANG
     { id: 22, name: "THỜI TRANG", idParent: null },
     { id: 23, name: "Thời trang", idParent: 22 },
@@ -94,6 +97,7 @@ const routeMap: Record<string, string> = {
     "Sức khỏe đời sống": "/suc-khoe-doi-song",
     "Công nghệ thông tin": "/cong-nghe-thong-tin",
     "Thể thao": "/the-thao",
+    "Bóng đá thể thao mạng xã hội": "/thich-bong-da",
 };
 
 const NavMenuComponent = () => {

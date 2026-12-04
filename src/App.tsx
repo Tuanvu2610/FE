@@ -1,8 +1,8 @@
 import './App.css'
 import Home from "./component/Home";
 import BackToTop from "./component/BackToTop";
-import { FooterComponet, HeaderComponent } from "./component";
-import { Routes, Route } from "react-router-dom";
+import {FooterComponet, HeaderComponent} from "./component";
+import {Routes, Route} from "react-router-dom";
 import AsianCupPage from "./pages/AsianCupPage";
 import CrimePage from "./pages/CrimePage";
 import FashionPage from "./pages/FashionPage";
@@ -26,45 +26,45 @@ import PhiThuongKyQuacPage from "./pages/PhiThuongKyQuacPage";
 import HealtyPage from "./pages/HealtyPage.tsx";
 import SearchPage from "./pages/SearchPage.tsx";
 import CongNgheThongTinPage from "./pages/CongNgheThongTinPage";
-import TheThaoPage from "./pages/TheThaoPage";
+import ThichBongDaPage from "./pages/ThichBongDaPage/ThichBongDaPage.tsx";
 import ArticleDetailPage from "./pages/ArticleDetailPage";
 
 function App() {
     return (
         <>
-            <HeaderComponent />
+            <HeaderComponent/>
 
             <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/bong-da" element={<FootballPage />} />
-                <Route path="/asian-cup" element={<AsianCupPage />} />
-                <Route path="/an-ninh-hinh-su" element={<CrimePage />} />
-                <Route path="/thoi-trang" element={<FashionPage />} />
-                <Route path="/thoi-trang-hi-tech" element={<HiTechPage />} />
-                <Route path="/tai-chinh-bat-dong-san" element={<FinancePage />} />
-                <Route path="/trong-ngay" element={<TodayPage />} />
-                <Route path="/am-thuc" element={<AmThucPage />} />
-                <Route path="/lam-dep" element={<BeautyPage />} />
-                <Route path="/giao-duc-du-hoc" element={<GiaoDucPage />} />
-                <Route path="/ban-tre-cuoc-song" element={<BanTreCuocSongPage />} />
-                <Route path="/phim" element={<FilmPage />} />
-                <Route path="/ca-nhac-mtv" element={<CaNhacMTVPage />} />
-                <Route path="/lich" element={<CalendarPage />} />
-                <Route path="/tra-cuu-phuong-xa" element={<DistrictSearchPage />} />
-                <Route path="/du-bao-thoi-tiet" element={<WeatherPage />} />
-                <Route path="/du-lich" element={<DuLichPage />} />
-                <Route path="/oto" element={<OtoPage />} />
-                <Route path="/thi-truong-tieu-dung" element={<ThiTruongTieuDungPage />} />
-                <Route path="/phi-thuong-ky-quac" element={<PhiThuongKyQuacPage />}/>
-                <Route path="/suc-khoe-doi-song" element={<HealtyPage />}/>
-                <Route path="/tim-kiem" element={<SearchPage />} />
-                <Route path="/cong-nghe-thong-tin" element={<CongNgheThongTinPage />} />
-                <Route path="/the-thao" element={<TheThaoPage />} />
-                <Route path="/chi-tiet-bai-bao" element={<ArticleDetailPage />} />
+                <Route path="/" element={<Home/>}/>
+                <Route path="/bong-da" element={<FootballPage/>}/>
+                <Route path="/asian-cup" element={<AsianCupPage/>}/>
+                <Route path="/an-ninh-hinh-su" element={<CrimePage/>}/>
+                <Route path="/thoi-trang" element={<FashionPage/>}/>
+                <Route path="/thoi-trang-hi-tech" element={<HiTechPage/>}/>
+                <Route path="/tai-chinh-bat-dong-san" element={<FinancePage/>}/>
+                <Route path="/trong-ngay" element={<TodayPage/>}/>
+                <Route path="/am-thuc" element={<AmThucPage/>}/>
+                <Route path="/lam-dep" element={<BeautyPage/>}/>
+                <Route path="/giao-duc-du-hoc" element={<GiaoDucPage/>}/>
+                <Route path="/ban-tre-cuoc-song" element={<BanTreCuocSongPage/>}/>
+                <Route path="/phim" element={<FilmPage/>}/>
+                <Route path="/ca-nhac-mtv" element={<CaNhacMTVPage/>}/>
+                <Route path="/lich" element={<CalendarPage/>}/>
+                <Route path="/tra-cuu-phuong-xa" element={<DistrictSearchPage/>}/>
+                <Route path="/du-bao-thoi-tiet" element={<WeatherPage/>}/>
+                <Route path="/du-lich" element={<DuLichPage/>}/>
+                <Route path="/oto" element={<OtoPage/>}/>
+                <Route path="/thi-truong-tieu-dung" element={<ThiTruongTieuDungPage/>}/>
+                <Route path="/phi-thuong-ky-quac" element={<PhiThuongKyQuacPage/>}/>
+                <Route path="/suc-khoe-doi-song" element={<HealtyPage/>}/>
+                <Route path="/tim-kiem" element={<SearchPage/>}/>
+                <Route path="/cong-nghe-thong-tin" element={<CongNgheThongTinPage/>}/>
+                <Route path="/thich-bong-da" element={<ThichBongDaPage/>}/>
+                <Route path="/chi-tiet-bai-bao" element={<ArticleDetailPage/>}/>
             </Routes>
 
-            <BackToTop />
-            <FooterComponet />
+            <BackToTop/>
+            <FooterComponet/>
         </>
     );
 }

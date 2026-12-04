@@ -1,5 +1,5 @@
 import '../styles/Header.css';
-import {Link} from "react-router-dom";
+import {Link, useNavigate} from "react-router-dom";
 import {SearchComponent, NavMenuComponent} from "./index.ts";
 import {useState} from "react";
 import LoginModal from "./LoginModal.tsx";
@@ -8,6 +8,7 @@ const HeaderComponent = () => {
     const [showLogin, setShowLogin] = useState(false);
     const [isLoggedIn, setIsLoggedIn] = useState(false);
     const [showUserMenu, setShowUserMenu] = useState(false);
+    const navigate = useNavigate();
     const handleLogin = () => {
         setShowLogin(true);
     };
@@ -23,6 +24,15 @@ const HeaderComponent = () => {
     const handleLogout = () => {
         setIsLoggedIn(false);
         setShowUserMenu(false);
+    };
+    const handleNavClick = (e: React.MouseEvent<HTMLDivElement>) => {
+        const target = e.target as HTMLElement;
+        if (target.closest(".sub-menu")) return; // bỏ qua click trong menu con
+        const item = target.closest(".item-menu");
+        const label = item?.childNodes[0]?.textContent?.trim();
+        if (label === "24H THÍCH BÓNG ĐÁ - THỂ THAO") {
+            navigate("/thich-bong-da");
+        }
     };
     return (
         <>
@@ -53,7 +63,7 @@ const HeaderComponent = () => {
                     </Link>
                     <SearchComponent/>
                     {isLoggedIn ? (
-                        <div className="cover-login"  onClick={handleUserMenu}>
+                        <div className="cover-login" onClick={handleUserMenu}>
                             <i className="fa-solid fa-user avt-login"></i>
                             <i className="fa-solid fa-sort-down"></i>
                             {showUserMenu && (
@@ -93,7 +103,9 @@ const HeaderComponent = () => {
                     )}
                 </div>
             </div>
-            <NavMenuComponent/>
+            <div onClick={handleNavClick}>
+                <NavMenuComponent/>
+            </div>
         </>
     );
 }
