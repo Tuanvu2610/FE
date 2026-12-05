@@ -1,5 +1,5 @@
 import '../styles/Header.css';
-import {Link, useNavigate} from "react-router-dom";
+import {Link, useNavigate, useLocation} from "react-router-dom";
 import {SearchComponent, NavMenuComponent} from "./index.ts";
 import {useState} from "react";
 import LoginModal from "./LoginModal.tsx";
@@ -12,6 +12,8 @@ const HeaderComponent = () => {
     const handleLogin = () => {
         setShowLogin(true);
     };
+    const {pathname} = useLocation();
+    const isFootballPage = pathname === "/thich-bong-da";
     const handleCloseLogin = () => {
         setShowLogin(false);
     };
@@ -38,14 +40,14 @@ const HeaderComponent = () => {
         <>
             <div className="cover-header">
                 <div className="left-header">
-                    <div className="logo">
-                        <img src="https://icdn.24h.com.vn/images/2023/logo-24h-new.svg" alt=""/>
-                    </div>
-                    <div className="logo">
+                    <Link to="/" className="logo">
+                        <img src="https://icdn.24h.com.vn/images/2023/logo-24h-new.svg" alt="24h"/>
+                    </Link>
+                    <Link to="/thich-bong-da" className="logo">
                         <img
                             src="https://icdn.24h.com.vn/upload/3-2025/images/2025-09-05/logo_mxh_new_2-1757045703-990-width93height40.png"
-                            alt=""/>
-                    </div>
+                            alt="24h thích bóng đá - thể thao"/>
+                    </Link>
                 </div>
                 <div className="right-header">
                     <div className="logo">
@@ -103,9 +105,11 @@ const HeaderComponent = () => {
                     )}
                 </div>
             </div>
-            <div onClick={handleNavClick}>
-                <NavMenuComponent/>
-            </div>
+            {!isFootballPage && (
+                <div onClick={handleNavClick}>
+                    <NavMenuComponent/>
+                </div>
+            )}
         </>
     );
 }
