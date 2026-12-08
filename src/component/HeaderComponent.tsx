@@ -24,6 +24,7 @@ const HeaderComponent = () => {
         setShowUserMenu(!showUserMenu);
     };
     const handleLogout = () => {
+        localStorage.removeItem("user");
         setIsLoggedIn(false);
         setShowUserMenu(false);
     };
@@ -70,7 +71,7 @@ const HeaderComponent = () => {
                             <i className="fa-solid fa-sort-down"></i>
                             {showUserMenu && (
                                 <div className="user-dropdown">
-                                    <p className="user-name">USER 1</p>
+                                    <p className="user-name">USER</p>
                                     <ul className="info-list">
                                         <li className="info-item">
                                             <i className="fa-solid fa-user"></i>
