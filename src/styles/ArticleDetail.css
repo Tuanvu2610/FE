@@ -32,6 +32,7 @@
     margin-bottom: 20px;
     color: #777;
     font-size: 14px;
+    justify-content: space-between;
 }
 
 .article-detail-meta strong {
@@ -69,4 +70,37 @@
     .article-detail-content {
         font-size: 16px;
     }
+}
+.article-detail-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.detail-btn-save {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 8px 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: #fff;
+    color: #555;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+.detail-btn-share {
+    background: #209956;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 8px 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
 }

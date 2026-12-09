@@ -1,7 +1,9 @@
-import { useMemo } from "react";
+import {useEffect, useMemo} from "react";
 import type { Article } from "./ArticleCard";
 import { getArticleImage } from "../../utils/articleImage";
 import "../../styles/ArticleDetail.css";
+import {useHistoryArticles} from "../../hooks/useHistoryArticles.tsx";
+import {useSavedArticles} from "../../hooks/useSavedArticles.tsx";
 
 interface ArticleDetailProps {
     article: Article;
@@ -49,7 +51,18 @@ function ArticleDetail({ article }: ArticleDetailProps) {
             minute: "2-digit"
         })
         : "";
-
+    const { user, isSaved, saveArticle } = useSavedArticles();
+    const handleClick = () => {
+        if (!user) {
+            alert("Vui lòng đăng nhập để lưu bài");
+            return;
+        }
+        saveArticle(article);
+    };
+    const {saveHistoryArticle } = useHistoryArticles();
+    useEffect(() => {
+        saveHistoryArticle(article);
+    }, [article, saveHistoryArticle]);
     return (
         <article className="article-detail">
 
@@ -58,8 +71,21 @@ function ArticleDetail({ article }: ArticleDetailProps) {
             </h1>
 
             <div className="article-detail-meta">
-                <span>24h</span>
-                {formattedDate && <span>{formattedDate}</span>}
+                <div>
+                    <span>24h</span>
+                    {formattedDate && <span>{formattedDate}</span>}
+                </div>
+                <div className="article-detail-btn">
+                    <button onClick={handleClick} className="detail-btn-save">
+                        {isSaved(article.link) ? (
+                            <i className="fa-solid fa-bookmark"></i>
+                        ):(
+                            <i className="fa-regular fa-bookmark"></i>
+                        )}
+                        Lưu
+                    </button>
+                    <button className="detail-btn-share"><i className="fa-solid fa-share"></i> Share</button>
+                </div>
             </div>
 
             {image && (

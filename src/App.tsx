@@ -31,6 +31,7 @@ import AccountInfoPage from "./pages/AccountInfoPage.tsx";
 import AccountLayout from "./pages/AccountLayout.tsx";
 import TheThaoPage from "./pages/TheThaoPage.tsx";
 import SavedNewsPage from "./pages/SavedNewsPage.tsx";
+import HistoryPage from "./pages/HistoryPage.tsx";
 
 function App() {
     return (
@@ -67,6 +68,7 @@ function App() {
                 <Route path="/tai-khoan" element={<AccountLayout />}>
                     <Route index element={<AccountInfoPage />} />
                     <Route path="tin-da-luu" element={<SavedNewsPage />} />
+                    <Route path="tin-da-xem" element={<HistoryPage />} />
                 </Route>
             </Routes>
 
