@@ -2,6 +2,10 @@ import { Link } from "react-router-dom";
 import VideoIcon from "./VideoIcon";
 import "../../styles/ArticleCard.css";
 
+export type ArticleBlock =
+    | { type: "p" | "h2" | "h3" | "h4" | "caption"; text: string }
+    | { type: "img"; src: string; alt?: string };
+
 export interface Article {
     title: string;
     link: string;
@@ -10,6 +14,7 @@ export interface Article {
     content: string;
     hasVideo?: boolean;
     source?: string;
+    blocks?: ArticleBlock[];
 }
 
 const getImageUrl = (content: string) => {

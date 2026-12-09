@@ -1,11 +1,21 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
-import type { Article } from "../../component/home/ArticleCard";
+import type { Article, ArticleBlock } from "../../component/home/ArticleCard";
 
 interface ArticleResponse {
     success: boolean;
     total: number;
     data: Article[];
+}
+interface DetailResponse {
+    success: boolean;
+    data: {
+        title: string;
+        description: string;
+        pubDate: string;
+        image: string;
+        blocks: ArticleBlock[];
+    };
 }
 
 interface FetchArticleParams {
@@ -32,6 +42,29 @@ export const fetchArticle = createAsyncThunk<
 >(
     "article/fetchArticle",
     async ({ source, link }, { rejectWithValue }) => {
+        try {
+            const detail = await axios.get<DetailResponse>("/api/article-detail", {
+                params: { link },
+                timeout: 45000
+            });
+
+            const d = detail.data.data;
+
+            if (detail.data.success && d?.blocks?.length) {
+                return {
+                    title: d.title,
+                    link,
+                    description: d.description,
+                    pubDate: d.pubDate,
+                    content: "",
+                    blocks: d.blocks,
+                    source
+                };
+            }
+        } catch (error) {
+            console.warn("Playwright detail failed, dùng RSS dự phòng:", error);
+        }
+
         try {
             const response = await axios.get<ArticleResponse>(
                 `/api/${encodeURIComponent(source)}`
