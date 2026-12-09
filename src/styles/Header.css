@@ -67,8 +67,13 @@
 }
 .avt-login {
     padding: 15px;
-    border-radius: 30px;
-    background: #ccc;
+    border-radius: 50%;
+    background: #70a83b;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
 }
 .user-dropdown {
     position: absolute;
@@ -116,8 +121,10 @@
     text-align: center;
 }
 
-.info-item span {
+.link-menu  {
     white-space: nowrap;
+    text-decoration: none;
+    color: #000;
 }
 
 .info-item:hover {

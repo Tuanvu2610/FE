@@ -1,5 +1,6 @@
 import '../styles/LoginModal.css';
 import { useState } from 'react';
+import {loginAPI} from "../services/authService.ts";
 
 interface Props {
     onClose: () => void;
@@ -15,15 +16,15 @@ const LoginModal = ({ onClose, onLogin}: Props) => {
     const handlePass = (e: any) => {
         setPassword(e.target.value);
     }
-    const handleLogin = (email: string, pass: string) => {
-        // if (pass === "user123" && email === "user1@gmail.com") {
-        if (pass === "1" && email === "1") {
+    const handleLogin = async (email: string, password: string) => {
+        try {
+            await loginAPI(email, password);
             onLogin();
             onClose();
-        }else {
+        } catch (err) {
             alert("Email hoặc mật khẩu không chính xác!");
         }
-    }
+    };
     return (
         <div className="login-overlay">
             <div className="login-modal">

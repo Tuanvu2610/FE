@@ -1,8 +1,8 @@
 import './App.css'
 import Home from "./component/Home";
 import BackToTop from "./component/BackToTop";
-import { FooterComponet, HeaderComponent } from "./component";
-import { Routes, Route } from "react-router-dom";
+import {FooterComponet, HeaderComponent} from "./component";
+import {Routes, Route} from "react-router-dom";
 import AsianCupPage from "./pages/AsianCupPage";
 import CrimePage from "./pages/CrimePage";
 import FashionPage from "./pages/FashionPage";
@@ -26,13 +26,17 @@ import PhiThuongKyQuacPage from "./pages/PhiThuongKyQuacPage";
 import HealtyPage from "./pages/HealtyPage.tsx";
 import SearchPage from "./pages/SearchPage.tsx";
 import CongNgheThongTinPage from "./pages/CongNgheThongTinPage";
-import TheThaoPage from "./pages/TheThaoPage";
 import ArticleDetailPage from "./pages/ArticleDetailPage";
+import AccountInfoPage from "./pages/AccountInfoPage.tsx";
+import AccountLayout from "./pages/AccountLayout.tsx";
+import TheThaoPage from "./pages/TheThaoPage.tsx";
+import SavedNewsPage from "./pages/SavedNewsPage.tsx";
+import HistoryPage from "./pages/HistoryPage.tsx";
 
 function App() {
     return (
         <>
-            <HeaderComponent />
+            <HeaderComponent/>
 
             <Routes>
                 <Route path="/" element={<Home />} />
@@ -61,10 +65,15 @@ function App() {
                 <Route path="/cong-nghe-thong-tin" element={<CongNgheThongTinPage />} />
                 <Route path="/the-thao" element={<TheThaoPage />} />
                 <Route path="/chi-tiet-bai-bao" element={<ArticleDetailPage />} />
+                <Route path="/tai-khoan" element={<AccountLayout />}>
+                    <Route index element={<AccountInfoPage />} />
+                    <Route path="tin-da-luu" element={<SavedNewsPage />} />
+                    <Route path="tin-da-xem" element={<HistoryPage />} />
+                </Route>
             </Routes>
 
-            <BackToTop />
-            <FooterComponet />
+            <BackToTop/>
+            <FooterComponet/>
         </>
     );
 }
