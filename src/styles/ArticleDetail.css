@@ -70,3 +70,18 @@
         font-size: 16px;
     }
 }
+.article-detail-figure {
+    margin: 16px 0;
+    text-align: center;
+}
+
+.article-detail-figure img {
+    max-width: 100%;
+    height: auto;
+}
+
+.article-detail-caption {
+    text-align: center;
+    color: #666;
+    font-size: 14px;
+}

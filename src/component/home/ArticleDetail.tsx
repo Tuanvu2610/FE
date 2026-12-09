@@ -39,6 +39,7 @@ function ArticleDetail({ article }: ArticleDetailProps) {
     }, [article.content, article.description]);
 
     const image = getArticleImage(article.content);
+    const hasFullContent = !!article.blocks?.length;
 
     const formattedDate = article.pubDate
         ? new Date(article.pubDate).toLocaleString("vi-VN", {
@@ -62,7 +63,7 @@ function ArticleDetail({ article }: ArticleDetailProps) {
                 {formattedDate && <span>{formattedDate}</span>}
             </div>
 
-            {image && (
+            {!hasFullContent && image && (
                 <img
                     className="article-detail-image"
                     src={image}
@@ -77,9 +78,39 @@ function ArticleDetail({ article }: ArticleDetailProps) {
             )}
 
             <div className="article-detail-content">
-                {paragraphs.map((paragraph, index) => (
-                    <p key={index}>{paragraph}</p>
-                ))}
+                {hasFullContent
+                    ? article.blocks!.map((block, index) => {
+                        switch (block.type) {
+                            case "img":
+                                return (
+                                    <figure key={index} className="article-detail-figure">
+                                        <img
+                                            src={block.src}
+                                            alt={block.alt || article.title}
+                                            loading="lazy"
+                                            referrerPolicy="no-referrer"
+                                        />
+                                    </figure>
+                                );
+                            case "caption":
+                                return (
+                                    <p key={index} className="article-detail-caption">
+                                        <em>{block.text}</em>
+                                    </p>
+                                );
+                            case "h2":
+                                return <h2 key={index}>{block.text}</h2>;
+                            case "h3":
+                                return <h3 key={index}>{block.text}</h3>;
+                            case "h4":
+                                return <h4 key={index}>{block.text}</h4>;
+                            default:
+                                return <p key={index}>{block.text}</p>;
+                        }
+                    })
+                    : paragraphs.map((paragraph, index) => (
+                        <p key={index}>{paragraph}</p>
+                    ))}
             </div>
 
             <div className="article-detail-source">
