@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import {getAllNews, getNews} from "../services/rssService.js";
+import {getArticleDetail, closeBrowser} from "../services/articleService.js";
 
 dotenv.config();
 const app = express();
@@ -42,6 +43,32 @@ app.get("/api/all", async (req, res) => {
         });
     }
 });
+app.get("/api/article-detail", async (req, res) => {
+    try {
+        const link = req.query.link;
+
+        if (typeof link !== "string" || !link) {
+            return res.status(400).json({
+                success: false,
+                message: "Thiếu tham số link"
+            });
+        }
+
+        const data = await getArticleDetail(link);
+
+        res.json({
+            success: true,
+            data
+        });
+
+    } catch (error) {
+        console.error("ARTICLE ERROR:", error);
+        res.status(error.status || 500).json({
+            success: false,
+            message: error.message
+        });
+    }
+});
 app.get("/api/:category", async (req, res) => {
     try {
         const { category } = req.params;
@@ -64,3 +91,9 @@ app.get("/api/:category", async (req, res) => {
 app.listen(PORT, "0.0.0.0", () => {
     console.log(`RSS Server running at http://localhost:${PORT}`);
 });
+for (const signal of ["SIGINT", "SIGTERM"]) {
+    process.on(signal, async () => {
+        await closeBrowser();
+        process.exit(0);
+    });
+}
