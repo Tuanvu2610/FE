@@ -1,0 +1,107 @@
+.post-composer__pill {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #e0e0e0;
+    border-radius: 999px;
+    background: #f2f2f2;
+    cursor: pointer;
+    text-align: left;
+}
+
+.post-composer__pill:hover {
+    background: #ebebeb;
+}
+
+.post-composer__placeholder {
+    color: #777;
+    font-size: 15px;
+}
+
+.post-composer__avatar {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #1fb6c9;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.post-composer__box {
+    padding: 16px;
+    border: 1px solid #e0e0e0;
+    border-radius: 14px;
+    background: #fff;
+}
+
+.post-composer__head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.post-composer__title,
+.post-composer__content {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.post-composer__title {
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.post-composer__content {
+    resize: vertical;
+}
+
+.post-composer__title:focus,
+.post-composer__content:focus {
+    outline: none;
+    border-color: #7ab33a;
+}
+
+.post-composer__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.post-composer__btn {
+    padding: 8px 18px;
+    border: 0;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.post-composer__btn--ghost {
+    background: #f0f0f0;
+    color: #444;
+}
+
+.post-composer__btn--primary {
+    background: #7ab33a;
+    color: #fff;
+}
+
+.post-composer__btn--primary:disabled {
+    background: #c5d9a8;
+    cursor: not-allowed;
+}

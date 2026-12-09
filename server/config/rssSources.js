@@ -20,7 +20,9 @@ const rssSources = {
     thitruongTieudung: "https://cdn.24h.com.vn/upload/rss/thitruongtieudung.rss",
     dulich: "https://cdn.24h.com.vn/upload/rss/dulich.rss",
     suckhoedoisong: "https://cdn.24h.com.vn/upload/rss/suckhoedoisong.rss",
-    cuoi24h: "https://cdn.24h.com.vn/upload/rss/cuoi24h.rss"
+    cuoi24h: "https://cdn.24h.com.vn/upload/rss/cuoi24h.rss",
+    congnghe: "https://cdn.24h.com.vn/upload/rss/congnghethongtin.rss",
+    kinhdoanh: "https://cdn.24h.com.vn/upload/rss/taichinhbatdongsan.rss",
 };
 
 export default rssSources;
