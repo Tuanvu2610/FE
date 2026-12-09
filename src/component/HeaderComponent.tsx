@@ -42,6 +42,20 @@ const HeaderComponent = () => {
         setShowUserMenu(false);
         window.location.href = "/";
     };
+    const notification = () => {
+        if (!user) return 0;
+        const savedNews = JSON.parse(
+            localStorage.getItem(`user_${user.id}`) || "[]"
+        );
+        return savedNews.length;
+    }
+    const history = () => {
+        if (!user) return 0;
+        const history = JSON.parse(
+            localStorage.getItem(`user_his_${user.id}`) || "[]"
+        );
+        return history.length;
+    }
     const handleNavClick = (e: React.MouseEvent<HTMLDivElement>) => {
         const target = e.target as HTMLElement;
         if (target.closest(".sub-menu")) return; // bỏ qua click trong menu con
@@ -94,12 +108,12 @@ const HeaderComponent = () => {
                                         <li className="info-item">
                                             <i className="fa-solid fa-bookmark"></i>
                                             <Link className="link-menu" to={"/tai-khoan/tin-da-luu"}>Tin bài đã lưu</Link>
-                                            <span className="notification">1</span>
+                                            <span className="notification">{notification()}</span>
                                         </li>
                                         <li className="info-item">
                                             <i className="fa-solid fa-list"></i>
                                             <Link className="link-menu" to={"/tai-khoan/tin-da-xem"}>Tin bài đã xem</Link>
-                                            <span className="notification">7</span>
+                                            <span className="notification">{history()}</span>
                                         </li>
                                         <li className="info-item" onClick={handleLogout}>
                                             <i className="fa-solid fa-right-from-bracket"></i>
