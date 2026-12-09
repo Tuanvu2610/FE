@@ -65,8 +65,6 @@ function App() {
                 <Route path="/chi-tiet-bai-bao" element={<ArticleDetailPage />} />
                 <Route path="/tai-khoan" element={<AccountLayout />}>
                     <Route index element={<AccountInfoPage />} />
-                    {/*<Route path="tin-da-luu" element={<SavedNewsPage />} />*/}
-                    {/*<Route path="tin-da-xem" element={<ViewedNewsPage />} />*/}
                 </Route>
             </Routes>
 
