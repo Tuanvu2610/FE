@@ -1,8 +1,8 @@
 import './App.css'
 import Home from "./component/Home";
 import BackToTop from "./component/BackToTop";
-import { FooterComponet, HeaderComponent } from "./component";
-import { Routes, Route } from "react-router-dom";
+import {FooterComponet, HeaderComponent} from "./component";
+import {Routes, Route} from "react-router-dom";
 import AsianCupPage from "./pages/AsianCupPage";
 import CrimePage from "./pages/CrimePage";
 import FashionPage from "./pages/FashionPage";
@@ -26,7 +26,7 @@ import PhiThuongKyQuacPage from "./pages/PhiThuongKyQuacPage";
 import HealtyPage from "./pages/HealtyPage.tsx";
 import SearchPage from "./pages/SearchPage.tsx";
 import CongNgheThongTinPage from "./pages/CongNgheThongTinPage";
-import TheThaoPage from "./pages/TheThaoPage";
+import ThichBongDaPage from "./pages/ThichBongDaPage/ThichBongDaPage.tsx";
 import ArticleDetailPage from "./pages/ArticleDetailPage";
 import AccountInfoPage from "./pages/AccountInfoPage.tsx";
 import AccountLayout from "./pages/AccountLayout.tsx";
@@ -34,7 +34,7 @@ import AccountLayout from "./pages/AccountLayout.tsx";
 function App() {
     return (
         <>
-            <HeaderComponent />
+            <HeaderComponent/>
 
             <Routes>
                 <Route path="/" element={<Home />} />
@@ -70,8 +70,8 @@ function App() {
                 </Route>
             </Routes>
 
-            <BackToTop />
-            <FooterComponet />
+            <BackToTop/>
+            <FooterComponet/>
         </>
     );
 }

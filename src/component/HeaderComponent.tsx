@@ -1,5 +1,5 @@
 import '../styles/Header.css';
-import {Link} from "react-router-dom";
+import {Link, useNavigate, useLocation} from "react-router-dom";
 import {SearchComponent, NavMenuComponent} from "./index.ts";
 import {useState} from "react";
 import LoginModal from "./LoginModal.tsx";
@@ -18,9 +18,12 @@ const HeaderComponent = () => {
     const isLoggedIn = !!user;
 
     const [showUserMenu, setShowUserMenu] = useState(false);
+    const navigate = useNavigate();
     const handleLogin = () => {
         setShowLogin(true);
     };
+    const {pathname} = useLocation();
+    const isFootballPage = pathname === "/thich-bong-da";
     const handleCloseLogin = () => {
         setShowLogin(false);
     };
@@ -39,18 +42,27 @@ const HeaderComponent = () => {
         setShowUserMenu(false);
         window.location.href = "/";
     };
+    const handleNavClick = (e: React.MouseEvent<HTMLDivElement>) => {
+        const target = e.target as HTMLElement;
+        if (target.closest(".sub-menu")) return; // bỏ qua click trong menu con
+        const item = target.closest(".item-menu");
+        const label = item?.childNodes[0]?.textContent?.trim();
+        if (label === "24H THÍCH BÓNG ĐÁ - THỂ THAO") {
+            navigate("/thich-bong-da");
+        }
+    };
     return (
         <>
             <div className="cover-header">
                 <div className="left-header">
-                    <div className="logo">
-                        <img src="https://icdn.24h.com.vn/images/2023/logo-24h-new.svg" alt=""/>
-                    </div>
-                    <div className="logo">
+                    <Link to="/" className="logo">
+                        <img src="https://icdn.24h.com.vn/images/2023/logo-24h-new.svg" alt="24h"/>
+                    </Link>
+                    <Link to="/thich-bong-da" className="logo">
                         <img
                             src="https://icdn.24h.com.vn/upload/3-2025/images/2025-09-05/logo_mxh_new_2-1757045703-990-width93height40.png"
-                            alt=""/>
-                    </div>
+                            alt="24h thích bóng đá - thể thao"/>
+                    </Link>
                 </div>
                 <div className="right-header">
                     <div className="logo">
@@ -68,7 +80,7 @@ const HeaderComponent = () => {
                     </Link>
                     <SearchComponent/>
                     {isLoggedIn ? (
-                        <div className="cover-login"  onClick={handleUserMenu}>
+                        <div className="cover-login" onClick={handleUserMenu}>
                             <i className="fa-solid fa-user avt-login"></i>
                             <i className="fa-solid fa-sort-down"></i>
                             {showUserMenu && (
@@ -108,7 +120,11 @@ const HeaderComponent = () => {
                     )}
                 </div>
             </div>
-            <NavMenuComponent/>
+            {!isFootballPage && (
+                <div onClick={handleNavClick}>
+                    <NavMenuComponent/>
+                </div>
+            )}
         </>
     );
 }

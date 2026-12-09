@@ -1,8 +1,8 @@
-.nav {
+.league-nav {
     background: #7ab33a;
 }
 
-.inner {
+.league-nav__inner {
     display: flex;
     align-items: center;
     gap: 24px;
@@ -12,7 +12,7 @@
     height: 36px;
 }
 
-.burger {
+.league-nav__burger {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -25,13 +25,13 @@
     cursor: pointer;
 }
 
-.burger span {
+.league-nav__burger span {
     display: block;
     height: 2px;
     background: #fff;
 }
 
-.list {
+.league-nav__list {
     display: flex;
     align-items: center;
     gap: 28px;
@@ -42,11 +42,11 @@
     scrollbar-width: none;
 }
 
-.list::-webkit-scrollbar {
+.league-nav__list::-webkit-scrollbar {
     display: none;
 }
 
-.link {
+.league-nav__link {
     color: #fff;
     font-size: 12px;
     font-weight: 500;
@@ -55,6 +55,6 @@
     white-space: nowrap;
 }
 
-.link:hover {
+.league-nav__link:hover {
     text-decoration: underline;
 }
