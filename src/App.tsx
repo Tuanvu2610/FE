@@ -28,6 +28,8 @@ import SearchPage from "./pages/SearchPage.tsx";
 import CongNgheThongTinPage from "./pages/CongNgheThongTinPage";
 import TheThaoPage from "./pages/TheThaoPage";
 import ArticleDetailPage from "./pages/ArticleDetailPage";
+import AccountInfoPage from "./pages/AccountInfoPage.tsx";
+import AccountLayout from "./pages/AccountLayout.tsx";
 
 function App() {
     return (
@@ -61,6 +63,11 @@ function App() {
                 <Route path="/cong-nghe-thong-tin" element={<CongNgheThongTinPage />} />
                 <Route path="/the-thao" element={<TheThaoPage />} />
                 <Route path="/chi-tiet-bai-bao" element={<ArticleDetailPage />} />
+                <Route path="/tai-khoan" element={<AccountLayout />}>
+                    <Route index element={<AccountInfoPage />} />
+                    {/*<Route path="tin-da-luu" element={<SavedNewsPage />} />*/}
+                    {/*<Route path="tin-da-xem" element={<ViewedNewsPage />} />*/}
+                </Route>
             </Routes>
 
             <BackToTop />

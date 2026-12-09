@@ -1,0 +1,114 @@
+.account-layout {
+    display: flex;
+    gap: 50px;
+    padding: 10px 20px;
+    width: 1200px;
+    margin: auto;
+}
+.account-main {
+    flex: 1;
+    border-left: 1px solid #ccc;
+    padding-left: 50px;
+}
+.account-sidebar {
+    width: 260px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    overflow: hidden;
+    height: fit-content;
+    background: white;
+}
+
+.account-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.account-avatar {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: #70a83b;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+}
+
+.account-user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.account-user-info strong {
+    font-size: 14px;
+}
+
+.account-user-info small {
+    font-size: 11px;
+    color: #888;
+    overflow-wrap: anywhere;
+}
+
+.account-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.account-menu li {
+    border-bottom: 1px solid #eee;
+}
+
+.account-menu li a{
+    width: 100%;
+    min-height: 43px;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+    background: white;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+}
+.account-logout {
+    width: 100%;
+    min-height: 43px;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+    background: white;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+}
+
+.account-menu li i {
+    color: #70a83b;
+    width: 20px;
+}
+
+.account-menu li a:hover{
+    background: #f7f7f7;
+    color: #70a83b;
+}
+.account-logout:hover {
+    background: #f7f7f7;
+    color: #70a83b;
+}

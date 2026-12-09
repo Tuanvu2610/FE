@@ -4,9 +4,19 @@ import {SearchComponent, NavMenuComponent} from "./index.ts";
 import {useState} from "react";
 import LoginModal from "./LoginModal.tsx";
 
+interface User {
+    id: number;
+    email: string;
+    name: string;
+}
 const HeaderComponent = () => {
     const [showLogin, setShowLogin] = useState(false);
-    const [isLoggedIn, setIsLoggedIn] = useState(false);
+    const [user, setUser] = useState<User | null>(() => {
+        const savedUser = localStorage.getItem("user");
+        return savedUser ? JSON.parse(savedUser) : null;
+    });
+    const isLoggedIn = !!user;
+
     const [showUserMenu, setShowUserMenu] = useState(false);
     const handleLogin = () => {
         setShowLogin(true);
@@ -15,15 +25,19 @@ const HeaderComponent = () => {
         setShowLogin(false);
     };
     const handleIsLogin = () => {
-        setIsLoggedIn(true);
+        const savedUser = localStorage.getItem("user");
+        if (savedUser) {
+            setUser(JSON.parse(savedUser));
+        }
     };
     const handleUserMenu = () => {
         setShowUserMenu(!showUserMenu);
     };
     const handleLogout = () => {
         localStorage.removeItem("user");
-        setIsLoggedIn(false);
+        setUser(null);
         setShowUserMenu(false);
+        window.location.href = "/";
     };
     return (
         <>
@@ -59,20 +73,20 @@ const HeaderComponent = () => {
                             <i className="fa-solid fa-sort-down"></i>
                             {showUserMenu && (
                                 <div className="user-dropdown">
-                                    <p className="user-name">USER</p>
+                                    <p className="user-name">{user?.name}</p>
                                     <ul className="info-list">
                                         <li className="info-item">
                                             <i className="fa-solid fa-user"></i>
-                                            <span>Thông tin tài khoản</span>
+                                            <Link className="link-menu" to={"/tai-khoan"}>Thông tin tài khoản</Link>
                                         </li>
                                         <li className="info-item">
                                             <i className="fa-solid fa-bookmark"></i>
-                                            <span>Tin bài đã lưu</span>
+                                            <Link className="link-menu" to={"/tai-khoan/tin-da-luu"}>Tin bài đã lưu</Link>
                                             <span className="notification">1</span>
                                         </li>
                                         <li className="info-item">
                                             <i className="fa-solid fa-list"></i>
-                                            <span>Tin bài đã xem</span>
+                                            <Link className="link-menu" to={"/tai-khoan/tin-da-xem"}>Tin bài đã xem</Link>
                                             <span className="notification">7</span>
                                         </li>
                                         <li className="info-item" onClick={handleLogout}>
