@@ -1,12 +1,15 @@
-import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import {createSlice, createAsyncThunk} from "@reduxjs/toolkit";
 import axios from "axios";
-import type { Article, ArticleBlock } from "../../component/home/ArticleCard";
+import type {Article, ArticleBlock} from "../../component/home/ArticleCard";
+
+const API_URL = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "");
 
 interface ArticleResponse {
     success: boolean;
     total: number;
     data: Article[];
 }
+
 interface DetailResponse {
     success: boolean;
     data: {
@@ -41,12 +44,15 @@ export const fetchArticle = createAsyncThunk<
     { rejectValue: string }
 >(
     "article/fetchArticle",
-    async ({ source, link }, { rejectWithValue }) => {
+    async ({source, link}, {rejectWithValue}) => {
         try {
-            const detail = await axios.get<DetailResponse>("/api/article-detail", {
-                params: { link },
-                timeout: 45000
-            });
+            const detail = await axios.get<DetailResponse>(
+                `${API_URL}/api/article-detail`,
+                {
+                    params: {link},
+                    timeout: 45000
+                }
+            );
 
             const d = detail.data.data;
 
@@ -62,15 +68,21 @@ export const fetchArticle = createAsyncThunk<
                 };
             }
         } catch (error) {
-            console.warn("Playwright detail failed, dùng RSS dự phòng:", error);
+            console.warn(
+                "Playwright detail failed, dùng RSS dự phòng:",
+                error
+            );
         }
 
         try {
             const response = await axios.get<ArticleResponse>(
-                `/api/${encodeURIComponent(source)}`
+                `${API_URL}/api/${encodeURIComponent(source)}`
             );
 
-            if (!response.data.success || !Array.isArray(response.data.data)) {
+            if (
+                !response.data.success ||
+                !Array.isArray(response.data.data)
+            ) {
                 return rejectWithValue("Dữ liệu bài báo không hợp lệ.");
             }
 
@@ -86,8 +98,9 @@ export const fetchArticle = createAsyncThunk<
                 ...foundArticle,
                 source
             };
+        } catch (error) {
+            console.error("RSS fallback failed:", error);
 
-        } catch {
             return rejectWithValue(
                 "Không thể tải bài báo. Vui lòng thử lại."
             );
@@ -124,6 +137,6 @@ const articleSlice = createSlice({
     }
 });
 
-export const { clearArticle } = articleSlice.actions;
+export const {clearArticle} = articleSlice.actions;
 
 export default articleSlice.reducer;
