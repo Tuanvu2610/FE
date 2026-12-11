@@ -10,6 +10,7 @@ import {load} from "../store/slice/DistrictSlice.ts";
 import $ from "jquery";
 import DataTable from "datatables.net-dt";
 import "datatables.net-dt/css/dataTables.dataTables.css";
+import type {Article} from "../component/home/ArticleCard.tsx";
 DataTable.use($);
 interface District {
     old_ward_code: string;
@@ -64,7 +65,7 @@ const DistrictSearchPage = () => {
     const dispatch = useDispatch();
     const tableRef = useRef<HTMLTableElement>(null);
     useEffect(() => {
-        fetch("/data/dataDistrict.json")
+        fetch(`${import.meta.env.BASE_URL}/data/dataDistrict.json`)
             .then(res => res.json())
                 .then(json => {
                     dispatch(load(json.data));
@@ -86,19 +87,18 @@ const DistrictSearchPage = () => {
             table.destroy();
         };
     }, [listDistrict, loading, error]);
-    const page = {
+    const page: Article = {
         title: "Tra cứu chi tiết 3.321 phường, xã, đặc khu của 34 tỉnh, thành phố sau sắp xếp",
-        date: "Thứ Tư, ngày 02/07/2025 17:50 PM (GMT+7)",
-        category: "Sự kiện: Sáp nhập tỉnh thành, bộ máy",
-        content: [
-            "Sau khi sắp xếp lại bộ máy, cả nước còn 34 tỉnh, thành phố và 3.321 đơn vị cấp xã. Trong đó, TP.HCM là địa phương có nhiều đơn vị cấp xã nhất với 168 đơn vị và ít nhất là tỉnh Lai Châu với 38 đơn vị.",
-
-            "Sau khi sắp xếp lại bộ máy, cả nước còn 34 tỉnh, thành phố (TP) và 3.321 đơn vị cấp xã (trước khi sắp xếp là 63 tỉnh, TP và 10.035 đơn vị cấp xã).",
-
-            "Trong đó, TP.HCM là địa phương có nhiều đơn vị cấp xã nhất với 168 đơn vị và ít nhất là tỉnh Lai Châu với 38 đơn vị.",
-
+        link: "",
+        pubDate: "Thứ Tư, ngày 02/07/2025 17:50 PM (GMT+7)",
+        content: "Sự kiện: Sáp nhập tỉnh thành, bộ máy",
+        description:
+            "Sau khi sắp xếp lại bộ máy, cả nước còn 34 tỉnh, thành phố và 3.321 đơn vị cấp xã. " +
+            "Trong đó, TP.HCM là địa phương có nhiều đơn vị cấp xã nhất với 168 đơn vị và ít nhất là tỉnh Lai Châu với 38 đơn vị." +
+            "Sau khi sắp xếp lại bộ máy, cả nước còn 34 tỉnh, thành phố (TP) và 3.321 đơn vị cấp xã (trước khi sắp xếp là 63 tỉnh, TP và 10.035 đơn vị cấp xã)." +
+            "Trong đó, TP.HCM là địa phương có nhiều đơn vị cấp xã nhất với 168 đơn vị và ít nhất là tỉnh Lai Châu với 38 đơn vị. " +
             "Đáng chú ý, TP.HCM cũng là địa phương có nhiều đơn vị hành chính là phường nhất với 113 phường."
-        ]
+
     };
     return (
        <div className="districtSearchPage">
@@ -117,7 +117,7 @@ const DistrictSearchPage = () => {
            {!loading && !error && articles.length > 0 && (
                <div className="cover-content-district">
                    <div className="district-left">
-                       <ArticleDetail article={page}/>
+                       <ArticleDetail article={page} hideImgae/>
                        <div className="cover-datatable">
                            <table ref={tableRef} id="myTable">
                                <thead>

@@ -7,9 +7,10 @@ import {useSavedArticles} from "../../hooks/useSavedArticles.tsx";
 
 interface ArticleDetailProps {
     article: Article;
+    hideImgae?: boolean;
 }
 
-function ArticleDetail({ article }: ArticleDetailProps) {
+function ArticleDetail({ article, hideImgae }: ArticleDetailProps) {
 
     const paragraphs = useMemo(() => {
         const doc = new DOMParser().parseFromString(
@@ -89,7 +90,7 @@ function ArticleDetail({ article }: ArticleDetailProps) {
                 </div>
             </div>
 
-            {!hasFullContent && image && (
+            {!hideImgae && !hasFullContent && image && (
                 <img
                     className="article-detail-image"
                     src={image}

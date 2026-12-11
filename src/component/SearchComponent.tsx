@@ -5,7 +5,7 @@ import {useNavigate} from "react-router-dom";
 const SearchComponent = () => {
     const [search, setSearch] = useState("")
     const navigate = useNavigate();
-    const handleSearch = (e) => {
+    const handleSearch = (e: any) => {
         setSearch(e.target.value);
     };
     const submitSearch = () => {

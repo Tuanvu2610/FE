@@ -10,8 +10,8 @@ export function useHistoryArticles() {
 
     const saveHistoryArticle = useCallback(
         (article: Article) => {
-            setHisory((prev) =>
-                prev.some((a) => a.link === article.link)
+            setHisory((prev: any) =>
+                prev.some((a: any) => a.link === article.link)
                     ? prev : [...prev, { ...article, savedAt: Date.now() }]
             );
         },

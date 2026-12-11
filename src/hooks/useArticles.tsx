@@ -3,7 +3,7 @@ import type { Article } from "../component/home/ArticleCard";
 
 const decode = (text: string) =>
     new DOMParser().parseFromString(text, "text/html").documentElement.textContent ?? "";
-
+const API_URL = import.meta.env.VITE_API_URL;
 export function useArticles(source: string) {
     const [items, setItems] = useState<Article[]>([]);
     const [loading, setLoading] = useState(true);
@@ -11,7 +11,7 @@ export function useArticles(source: string) {
 
     useEffect(() => {
         setLoading(true);
-        fetch(`/api/${source}`)
+        fetch(`${API_URL}/api/${source}`)
             .then((response) => {
                 if (!response.ok) {
                     throw new Error("Không thể tải dữ liệu");
