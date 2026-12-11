@@ -9,7 +9,7 @@ const HistoryPage = () => {
     );
     const [historyNews, setHistoryNews] = useState<Article[]>(() => {
         return JSON.parse(localStorage.getItem(`user_his_${user.id}`) || "[]").sort(
-            (a, b) => b.savedAt - a.savedAt
+            (a: any, b: any) => b.savedAt - a.savedAt
         );
     });
 

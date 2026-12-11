@@ -9,15 +9,15 @@ export function useSavedArticles() {
     const [saved, setSaved] = useSimpleStorage(key, []);
 
     const isSaved = useCallback(
-        (link: string) => saved.some((a) => a.link === link),
+        (link: string) => saved.some((a: any) => a.link === link),
         [saved]
     );
 
     const saveArticle = useCallback(
         (article: Article) => {
-            setSaved((prev) =>
-                prev.some((a) => a.link === article.link)
-                    ? prev.filter((a) => a.link !== article.link)
+            setSaved((prev: any) =>
+                prev.some((a: any) => a.link === article.link)
+                    ? prev.filter((a: any) => a.link !== article.link)
                     : [...prev, { ...article, savedAt: Date.now() }]
             );
         },
