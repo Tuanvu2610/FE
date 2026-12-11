@@ -93,3 +93,11 @@
     height: 240px;
     object-fit: cover;
 }
+
+.post-card__avatar--img {
+    object-fit: contain;
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    padding: 4px;
+    box-sizing: border-box;
+}

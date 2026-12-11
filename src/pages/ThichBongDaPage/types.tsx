@@ -19,6 +19,7 @@ export interface Post {
     subtitle?: string;
     paragraphs: string[];
     images: string[];
+    link?: string;
 }
 
 export interface FeaturedPost {
