@@ -17,9 +17,17 @@ export default function PostCard({post}: Props) {
     return (
         <article className="post-card">
             <header className="post-card__head">
-        <span className="post-card__avatar" aria-hidden="true">
-          {post.author.name.charAt(0).toUpperCase()}
-        </span>
+                {post.author.avatar ? (
+                    <img
+                        className="post-card__avatar post-card__avatar--img"
+                        src={post.author.avatar}
+                        alt={post.author.name}
+                    />
+                ) : (
+                    <span className="post-card__avatar" aria-hidden="true">
+        {post.author.name.charAt(0).toUpperCase()}
+    </span>
+                )}
                 <div>
                     <div className="post-card__author">{post.author.name}</div>
                     <div className="post-card__time">{post.timeAgo}</div>

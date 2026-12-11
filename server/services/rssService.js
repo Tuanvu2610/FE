@@ -2,6 +2,12 @@ import Parser from "rss-parser";
 import rssSources from "../config/rssSources.js";
 
 const parser = new Parser();
+const extractImage = (item) => {
+    if (item.enclosure?.url) return item.enclosure.url;
+    const html = item["content:encoded"] || item.content || "";
+    const match = html.match(/<img[^>]+src=["']([^"']+)["']/i);
+    return match ? match[1] : "";
+};
 
 export async function getNews(category) {
     const rssUrl = rssSources[category];
@@ -17,7 +23,8 @@ export async function getNews(category) {
         link: item.link,
         description: item.contentSnippet,
         pubDate: item.pubDate,
-        content: item["content:encoded"] || item.content
+        content: item["content:encoded"] || item.content,
+        image: extractImage(item)
     }));
 }
 
